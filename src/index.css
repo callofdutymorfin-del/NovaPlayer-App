@@ -1,0 +1,392 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-cinema: "Antonio", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-nova-bg: #050509;
+  --color-nova-secondary: #0B0B14;
+  --color-nova-panel: #11111C;
+  --color-nova-accent: var(--accent-primary, #681BFF);
+  --color-nova-violet: var(--accent-secondary, #963CFF);
+  --color-nova-text: #F5F5FA;
+  --color-nova-muted: #9999AB;
+}
+
+/* ==========================================================================
+   Cinematic Accent Color Theme System + Adaptive Performance Visual Engine
+   Root accent variables: --accent-primary, --accent-secondary, --accent-rgb,
+   --accent-secondary-rgb, --accent-soft, --accent-tint, --accent-deep, --accent-glow
+   Root performance classes: .perf-low | .perf-balanced | .perf-high
+   ========================================================================== */
+:root {
+  --accent-primary: #681BFF;
+  --accent-secondary: #963CFF;
+  --accent-soft: #C084FC;
+  --accent-tint: #E9D5FF;
+  --accent-deep: #2E1369;
+  --accent-rgb: 104, 27, 255;
+  --accent-secondary-rgb: 150, 60, 255;
+  --accent-glow: 0 0 24px rgba(var(--accent-rgb), 0.48);
+}
+
+:root,
+:root.perf-high {
+  --nova-canvas: #050509;
+  --nova-sidebar: #080812;
+  --nova-glass-blur: 20px;
+  --nova-glass-bg: rgba(11, 11, 22, 0.84);
+  --nova-pill-bg: rgba(13, 13, 24, 0.78);
+  --nova-card-glass-bg: rgba(19, 16, 36, 0.72);
+  --nova-btn-glass-bg: rgba(23, 23, 36, 0.8);
+  --nova-dock-shadow: 0 14px 40px rgba(0, 0, 0, 0.78), 0 0 28px rgba(var(--accent-rgb), 0.2);
+  --nova-pill-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+  --nova-accent-glow: 0 0 24px rgba(var(--accent-rgb), 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --nova-play-glow: 0 0 24px rgba(var(--accent-rgb), 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --nova-card-hover-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.28);
+  --nova-bar-shadow: 0 0 12px rgba(var(--accent-secondary-rgb), 0.9);
+  --nova-aurora-opacity: 1;
+  --nova-transition-ms: 200ms;
+}
+
+:root.perf-balanced {
+  --nova-glass-blur: 8px;
+  --nova-glass-bg: rgba(13, 13, 24, 0.9);
+  --nova-pill-bg: rgba(14, 14, 26, 0.88);
+  --nova-card-glass-bg: rgba(19, 16, 36, 0.84);
+  --nova-btn-glass-bg: rgba(22, 22, 34, 0.88);
+  --nova-dock-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 12px rgba(var(--accent-rgb), 0.14);
+  --nova-pill-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+  --nova-accent-glow: 0 0 14px rgba(var(--accent-rgb), 0.34);
+  --nova-play-glow: 0 0 14px rgba(var(--accent-rgb), 0.55);
+  --nova-card-hover-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.2);
+  --nova-bar-shadow: 0 0 8px rgba(var(--accent-secondary-rgb), 0.55);
+  --nova-aurora-opacity: 0.65;
+  --nova-transition-ms: 150ms;
+}
+
+:root.perf-low {
+  --nova-glass-blur: 0px;
+  --nova-glass-bg: #11111C;
+  --nova-pill-bg: #11111C;
+  --nova-card-glass-bg: #11111C;
+  --nova-btn-glass-bg: #141422;
+  --nova-dock-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  --nova-pill-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --nova-accent-glow: none;
+  --nova-play-glow: none;
+  --nova-card-hover-shadow: none;
+  --nova-bar-shadow: none;
+  --accent-glow: none;
+  --nova-aurora-opacity: 0;
+  --nova-transition-ms: 80ms;
+}
+
+/* Optional subtle theme canvas variants (preserves NovaPlayer visual identity) */
+:root.theme-midnight {
+  --nova-canvas: #070612;
+  --nova-sidebar: #0B091B;
+}
+
+:root.theme-oled {
+  --nova-canvas: #000000;
+  --nova-sidebar: #050509;
+}
+
+/* Adaptive utility classes wired to CSS variables */
+.nova-glass-dock {
+  background-color: var(--nova-glass-bg);
+  backdrop-filter: blur(var(--nova-glass-blur));
+  -webkit-backdrop-filter: blur(var(--nova-glass-blur));
+  box-shadow: var(--nova-dock-shadow);
+}
+
+.nova-glass-pill {
+  background-color: var(--nova-pill-bg);
+  backdrop-filter: blur(var(--nova-glass-blur));
+  -webkit-backdrop-filter: blur(var(--nova-glass-blur));
+  box-shadow: var(--nova-pill-shadow);
+}
+
+.nova-glass-card {
+  background-color: var(--nova-card-glass-bg);
+  backdrop-filter: blur(var(--nova-glass-blur));
+  -webkit-backdrop-filter: blur(var(--nova-glass-blur));
+}
+
+.nova-glass-btn {
+  background-color: var(--nova-btn-glass-bg);
+  backdrop-filter: blur(var(--nova-glass-blur));
+  -webkit-backdrop-filter: blur(var(--nova-glass-blur));
+}
+
+.nova-active-pill-glow {
+  box-shadow: var(--nova-accent-glow);
+}
+
+.nova-play-btn-glow {
+  box-shadow: var(--nova-play-glow);
+}
+
+.nova-aurora-layer {
+  opacity: var(--nova-aurora-opacity);
+  transition: opacity var(--nova-transition-ms) ease;
+}
+
+/* Theme-Aware Semantic Accent Utilities */
+.nova-accent-bar {
+  background: linear-gradient(
+    180deg,
+    var(--accent-soft) 0%,
+    var(--accent-secondary) 48%,
+    var(--accent-primary) 100%
+  );
+  box-shadow: var(--nova-bar-shadow);
+}
+
+.nova-active-sidebar-pill {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent-rgb), 0.85) 0%,
+    rgba(var(--accent-rgb), 0.52) 55%,
+    rgba(var(--accent-rgb), 0.2) 100%
+  );
+  border: 1px solid rgba(var(--accent-secondary-rgb), 0.65);
+  box-shadow: var(--nova-accent-glow);
+}
+
+.nova-active-nav-pill {
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  box-shadow: var(--nova-accent-glow);
+}
+
+.nova-accent-gradient-btn {
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  box-shadow: var(--nova-accent-glow);
+}
+
+.nova-accent-gradient-btn:hover {
+  filter: brightness(1.08);
+}
+
+.nova-play-btn {
+  background: linear-gradient(
+    135deg,
+    var(--accent-secondary) 0%,
+    var(--accent-primary) 58%,
+    var(--accent-deep) 100%
+  );
+  box-shadow: var(--nova-play-glow);
+}
+
+.nova-play-btn:hover {
+  filter: brightness(1.08);
+}
+
+.nova-progress-fill {
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 60%,
+    var(--accent-soft) 100%
+  );
+  box-shadow: var(--nova-bar-shadow);
+}
+
+.nova-eq-bar {
+  background: linear-gradient(
+    to top,
+    var(--accent-primary) 0%,
+    var(--accent-secondary) 60%,
+    var(--accent-soft) 100%
+  );
+  box-shadow: 0 0 6px rgba(var(--accent-secondary-rgb), 0.72);
+}
+
+.nova-card-hover {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.nova-card-hover:hover {
+  border-color: rgba(var(--accent-secondary-rgb), 0.75);
+  box-shadow: var(--nova-card-hover-shadow);
+}
+
+.nova-play-badge-hover:hover {
+  background-color: var(--accent-primary) !important;
+  border-color: var(--accent-soft) !important;
+  color: #ffffff !important;
+}
+
+.nova-focus-accent:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-secondary);
+}
+
+.nova-input-accent:focus {
+  outline: none;
+  border-color: var(--accent-secondary);
+}
+
+:root.perf-low .nova-eq-bar {
+  box-shadow: none;
+}
+
+:root.perf-low .nova-glass-dock,
+:root.perf-low .nova-glass-pill,
+:root.perf-low .nova-glass-card,
+:root.perf-low .nova-glass-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root.perf-low .nova-aurora-layer {
+  display: none !important;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--nova-canvas, #050509);
+    color: #F5F5FA;
+    font-family: var(--font-sans);
+  }
+
+  html[dir="rtl"],
+  html[dir="rtl"] body,
+  html[dir="rtl"] #root {
+    font-family: "Vazirmatn", "Tahoma", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Keep media timelines, sliders, and timecodes strictly LTR even in Persian RTL UI */
+.nova-ltr-timeline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Subtle dark custom scrollbars */
+.nova-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nova-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nova-scroll::-webkit-scrollbar-thumb {
+  background: rgba(153, 153, 171, 0.2);
+  border-radius: 999px;
+}
+
+.nova-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-secondary-rgb), 0.45);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom glowing range inputs for mini-player progress & volume */
+input[type="range"].nova-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].nova-slider:focus {
+  outline: none;
+}
+
+input[type="range"].nova-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(var(--accent-secondary-rgb), 0.55),
+    0 0 12px rgba(var(--accent-secondary-rgb), 0.9);
+}
+
+input[type="range"].nova-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type="range"].nova-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-soft, #A96BFF);
+  border: 2px solid #F5F5FA;
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.85);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.perf-low input[type="range"].nova-slider::-webkit-slider-thumb {
+  box-shadow: none;
+}
+
+input[type="range"].nova-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].nova-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-soft, #A96BFF);
+  border: 2px solid #F5F5FA;
+  box-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.85);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.perf-low input[type="range"].nova-slider::-moz-range-thumb {
+  box-shadow: none;
+}
+
+/* Equalizer bar animation */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-active {
+  transform-origin: bottom center;
+  animation: eqBounce var(--eq-dur, 0.9s) ease-in-out infinite;
+  animation-delay: var(--eq-delay, 0s);
+}
+
+.eq-bar-paused {
+  transform-origin: bottom center;
+  transform: scaleY(0.22);
+  transition: transform 250ms ease;
+}
+
+:root.perf-low .eq-bar-active {
+  animation-duration: 1.8s;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar-active {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+}

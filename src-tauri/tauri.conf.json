@@ -1,0 +1,156 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NovaPlayer",
+  "version": "1.0.0",
+  "identifier": "com.novaplayer.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "NovaPlayer — Play Everything",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 460,
+        "minHeight": 460,
+        "center": true,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "backgroundColor": "#050509",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: https://asset.localhost; img-src 'self' asset: https://asset.localhost data: blob:; media-src 'self' asset: https://asset.localhost blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com;",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPLOCALDATA/posters/**",
+          "$VIDEO/**",
+          "$AUDIO/**",
+          "$HOME/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "publisher": "NovaPlayer",
+    "shortDescription": "NovaPlayer — Play Everything",
+    "longDescription": "NovaPlayer is a cinematic Windows media player featuring adaptive hardware performance, Persian RTL subtitles, offline smart posters, and native Open with NovaPlayer video associations.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp4",
+          "m4v"
+        ],
+        "name": "NovaPlayer MP4 Video",
+        "description": "MPEG-4 Video File",
+        "mimeType": "video/mp4",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "mkv"
+        ],
+        "name": "NovaPlayer Matroska Video",
+        "description": "Matroska HD / 4K Video File",
+        "mimeType": "video/x-matroska",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "avi"
+        ],
+        "name": "NovaPlayer AVI Video",
+        "description": "Audio Video Interleave File",
+        "mimeType": "video/x-msvideo",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "mov"
+        ],
+        "name": "NovaPlayer QuickTime Video",
+        "description": "QuickTime Movie File",
+        "mimeType": "video/quicktime",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "webm"
+        ],
+        "name": "NovaPlayer WebM Video",
+        "description": "WebM Media File",
+        "mimeType": "video/webm",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "flv"
+        ],
+        "name": "NovaPlayer Flash Video",
+        "description": "FLV Video File",
+        "mimeType": "video/x-flv",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "wmv"
+        ],
+        "name": "NovaPlayer Windows Media Video",
+        "description": "Windows Media Video File",
+        "mimeType": "video/x-ms-wmv",
+        "role": "Viewer"
+      },
+      {
+        "ext": [
+          "ts"
+        ],
+        "name": "NovaPlayer MPEG Transport Stream",
+        "description": "MPEG-2 Transport Stream Video",
+        "mimeType": "video/mp2t",
+        "role": "Viewer"
+      }
+    ],
+    "resources": {
+      "icons/novaplayer-icon.svg": "icons/novaplayer-icon.svg"
+    },
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "installMode": "both",
+        "startMenuFolder": "NovaPlayer",
+        "compression": "lzma"
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    }
+  }
+}
