@@ -5,10 +5,6 @@ description = "NovaPlayer — Cinematic Windows Media Player powered by Tauri 2,
 authors = ["NovaPlayer"]
 edition = "2021"
 
-[lib]
-name = "novaplayer_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
-
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
